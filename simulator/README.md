@@ -302,6 +302,23 @@ Run with: `python bin/workflow.py config.yaml` (auto-detects sweeps).
 | `python bin/run_experiment.py <yaml> --validate-only` | Validate config without running |
 | `python bin/run_sweep.py <yaml>` | Parameter sweep only |
 
+## Tests
+
+```bash
+# Unit tests (from simulator/)
+PYTHONPATH=src python -m pytest -q
+
+# Scenario tests (from the repository root)
+git worktree add ../arolla-main main
+python simulator/bin/check_scenarios.py ../arolla-main .
+```
+
+`bin/check_scenarios.py` runs all scenarios in `experiments/yaml` using both versions of the code and
+reports which scenarios produce different results. To save time, each scenario stops 5 seconds after its last fault ends.
+GitHub Actions runs both checks on every pull request that modifies `simulator/`.
+If a change affects the results of a scenario, the scenario check fails. The pull request must document
+which scenarios are affected and why.
+
 ## Capacity Planning
 
 Use Little's Law to calculate service headroom:
